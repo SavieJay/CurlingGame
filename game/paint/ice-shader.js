@@ -128,7 +128,7 @@ void main() {
 
   float swirl = fbm(vec2(w.x * 0.16 + uTime * 0.02, w.y * 0.7 - uTime * 0.03));
   vec3 aurora = mix(vec3(0.12, 0.75, 0.55), vec3(0.45, 0.3, 0.85), noise(w * 0.3 + uTime * 0.02)) * smoothstep(0.42, 0.75, swirl);
-  vec3 light = vec3(0.31, 0.47, 0.76) + pool * vec3(0.52, 0.50, 0.38) + lamp * pool * vec3(0.27, 0.13, 0.0) + near * vec3(0.42, 0.20, -0.04);
+  vec3 light = vec3(0.22, 0.37, 0.68) + pool * vec3(0.60, 0.55, 0.38) + lamp * pool * vec3(0.27, 0.13, 0.0) + near * vec3(0.42, 0.20, -0.04);
   c *= light;
   c += aurora * 0.2 * (0.7 + worn + brushed);
   c += glint * (0.2 + worn * 0.6 + brushed * 0.7);

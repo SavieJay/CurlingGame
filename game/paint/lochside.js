@@ -19,8 +19,8 @@ export class Lochside {
     this.cheering = 0;
     const bank = SHEET.halfWidth;
     for (const side of [-1, 1]) {
-      for (let x = SHEET.start + 1; x < 3.4; x += 3.35) {
-        this.lamps.push({ x: x + (side > 0 ? 1.2 : 0), y: side * (bank + 0.42), reach: 2.5, glow: 1, beat: random() * 9 });
+      for (let x = SHEET.start - 1; x < 3.4; x += 3.35) {
+        this.lamps.push({ x: x + (side > 0 ? 2.54 : 3.08), y: side * (bank + 0.42), reach: 2.5, glow: 1, beat: random() * 9 });
       }
       for (let x = SHEET.start; x < 5; x += 1.5 + random() * 1.9) {
         this.pines.push({ x, y: side * (bank + 2.2 + random() * 1.5), size: 0.7 + random() * 0.6, turn: random() * TAU });
@@ -35,12 +35,12 @@ export class Lochside {
     this.lamps.push({ x: 2.72, y: 0, reach: 2.2, glow: 0.85, beat: 3 });
     this.props.push({ kind: 'brazier', x: -9.4, y: -(bank + 1.05) }, { kind: 'brazier', x: -24, y: bank + 1.0 });
     for (const x of [-13, -19, -29]) this.props.push({ kind: 'sledge', x, y: (random() < 0.5 ? -1 : 1) * (bank + 0.95), turn: random() * 0.7 });
-    this.props.push({ kind: 'dog', x: -5.35, y: bank + 0.72 }, { kind: 'hole', x: -16.2, y: bank + 1.3 });
+    this.props.push({ kind: 'dog', x: -5.78, y: bank + 0.72 }, { kind: 'hole', x: -16.2, y: bank + 1.3 });
     this.pineSprites = [0, 1, 2].map((i) => growPine(random, i));
   }
 
   addOnlooker(random, x, y, facing) {
-    if (this.lamps.some((l) => Math.hypot(l.x - x, l.y - y) < 0.4) || (y > 0 && Math.abs(x + 5.35) < 0.75)) return;
+    if (this.lamps.some((l) => Math.hypot(l.x - x, l.y - y) < 0.4) || (y > 0 && Math.abs(x + 5.78) < 0.75)) return;
     const kit = { coat: pickOne(random, COATS), hat: pickOne(random, WOOLS), trim: pickOne(random, WOOLS), scarf: pickOne(random, WOOLS), mug: random() < 0.4 };
     this.crowd.push({ x, y, facing: facing + (random() - 0.5) * 0.5, kit, beat: random() * 9, fan: random() < 0.5 ? 0 : 1 });
   }
@@ -108,40 +108,48 @@ export class Lochside {
   }
 }
 
-/** A storm lantern on its post, looking straight down on the cap: bright glass, dark cage, and a wide warm halo. */
+/** A storm lantern standing in the snow in a wide warm halo: ring, cap, burning glass in its wire cage, and base. */
 function drawLamp(g, glow) {
-  const halo = g.createRadialGradient(0, 0, 0.05, 0, 0, 1.5);
-  halo.addColorStop(0, `rgb(255 214 130 / ${0.95 * glow})`);
-  halo.addColorStop(0.14, `rgb(255 176 78 / ${0.6 * glow})`);
-  halo.addColorStop(0.4, `rgb(255 140 44 / ${0.2 * glow})`);
+  const halo = g.createRadialGradient(0, 0, 0.05, 0, 0, 1.7);
+  halo.addColorStop(0, `rgb(255 226 150 / ${glow})`);
+  halo.addColorStop(0.13, `rgb(255 184 84 / ${0.7 * glow})`);
+  halo.addColorStop(0.36, `rgb(255 140 44 / ${0.27 * glow})`);
   halo.addColorStop(1, 'rgb(255 120 30 / 0)');
   g.globalCompositeOperation = 'lighter';
   g.fillStyle = halo;
-  g.beginPath();
-  g.arc(0, 0, 1.5, 0, TAU);
-  g.fill();
+  g.fillRect(-1.7, -1.7, 3.4, 3.4);
   g.globalCompositeOperation = 'source-over';
-  const disc = (r, fill) => {
+  const iron = '#2a1b12';
+  const plate = (points, fill) => {
     g.fillStyle = fill;
+    g.strokeStyle = iron;
+    g.lineWidth = 0.024;
+    g.lineJoin = 'round';
     g.beginPath();
-    g.arc(0, 0, r, 0, TAU);
+    for (const [x, y] of points) g.lineTo(x, y);
+    g.closePath();
     g.fill();
+    g.stroke();
   };
-  disc(0.17, '#20160f');
-  disc(0.142, '#ffcf6b');
-  disc(0.115, '#fff3c4');
-  g.strokeStyle = '#20160f';
-  g.lineWidth = 0.022;
+  g.strokeStyle = iron;
+  g.lineWidth = 0.03;
   g.beginPath();
-  for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * TAU + 0.4;
-    g.moveTo(Math.cos(a) * 0.05, Math.sin(a) * 0.05);
-    g.lineTo(Math.cos(a) * 0.15, Math.sin(a) * 0.15);
-  }
+  g.arc(0, -0.27, 0.085, 0, TAU);
   g.stroke();
-  disc(0.068, '#20160f');
-  disc(0.044, '#7a5630');
-  disc(0.02, '#e8b86a');
+  const flame = g.createRadialGradient(0, 0.05, 0.02, 0, 0.04, 0.2);
+  flame.addColorStop(0, '#fffef2');
+  flame.addColorStop(0.45, '#ffe58f');
+  flame.addColorStop(1, '#ff9a2b');
+  plate([[-0.12, -0.11], [0.12, -0.11], [0.165, 0.02], [0.13, 0.17], [-0.13, 0.17], [-0.165, 0.02]], flame);
+  g.lineWidth = 0.014;
+  g.beginPath();
+  g.moveTo(-0.055, -0.1);
+  g.quadraticCurveTo(-0.085, 0.03, -0.055, 0.16);
+  g.moveTo(0.055, -0.1);
+  g.quadraticCurveTo(0.085, 0.03, 0.055, 0.16);
+  g.stroke();
+  plate([[-0.06, -0.24], [0.06, -0.24], [0.165, -0.11], [-0.165, -0.11]], '#b5642f');
+  plate([[-0.15, 0.17], [0.15, 0.17], [0.175, 0.25], [-0.175, 0.25]], '#8a4a24');
 }
 
 const PROPS = {
