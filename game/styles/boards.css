@@ -1,0 +1,67 @@
+/* The painted boards: title, menus, ladder, set pieces, help, pause and result. */
+
+#screens { position: fixed; inset: 0; display: none; place-items: center; z-index: 3; }
+#screens.open { display: grid; }
+#screens[data-kind="title"] { grid-template-rows: auto 1fr; justify-items: start; align-items: start; padding: 7vh 0 0 6vw; background: linear-gradient(90deg, rgb(7 14 26 / .86) 0, rgb(7 14 26 / .58) 34%, transparent 62%); }
+#screens[data-kind="board"] { background: rgb(7 14 26 / .62); }
+
+.marquee h1 { font: 400 clamp(76px, 13vh, 132px)/.92 "Alfa Slab One", serif; color: var(--brass); text-shadow: 0 6px 0 #5b2f0a, 0 0 46px rgb(255 170 60 / .55); margin: 10px 0 14px; }
+.marquee p { font: 700 23px/1.25 "Zilla Slab", serif; color: #e8f2fa; text-shadow: 0 2px 6px #000; }
+.menu { display: grid; gap: 9px; margin-top: 30px; width: 340px; }
+
+.menu button, .board footer button {
+  padding: 11px 18px 12px; border-radius: 7px; text-align: left; font: 400 20px/1.1 "Alfa Slab One", serif; color: var(--tin);
+  background: var(--wood); border: 3px solid var(--tar); box-shadow: 0 0 0 1.5px rgb(255 214 140 / .25) inset, 0 4px 0 #120c08; transition: transform .1s;
+}
+.menu button small { display: block; margin-top: 4px; font: 500 16px/1.1 "Zilla Slab", serif; color: #f1d9a8; }
+.menu button:hover, .board footer button:hover { transform: translateY(-2px); }
+.menu button:active, .board footer button:active { transform: translateY(3px); }
+.menu .big, .board footer .big { background: linear-gradient(#ffd984, #f0a01c); color: #2a1a04; }
+.menu .big small { color: #5a3a08; }
+
+.board {
+  width: min(1040px, 94vw); max-height: 94vh; overflow: auto; padding: 24px 30px 26px; border-radius: 10px;
+  background: linear-gradient(rgb(255 226 170 / .07), rgb(0 0 0 / .22)), repeating-linear-gradient(0deg, transparent 0 88px, rgb(0 0 0 / .2) 88px 90px), var(--wood);
+  border: 4px solid var(--tar); box-shadow: 0 0 0 2px rgb(255 214 140 / .22) inset, 0 24px 70px rgb(0 0 0 / .7);
+}
+.board.small { width: min(600px, 94vw); }
+.board h2 { font: 400 36px/1.1 "Alfa Slab One", serif; color: var(--brass); text-shadow: 0 3px 0 rgb(0 0 0 / .5); margin-bottom: 14px; }
+.board .menu { width: 100%; margin-top: 18px; }
+.board footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.report { font-size: 19px; color: #f8e7c0; margin: 12px 0; }
+
+.rivals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.rival { display: grid; gap: 4px; align-content: start; padding: 12px 12px 14px; border-radius: 7px; text-align: left; background: var(--team); color: var(--ink); border: 3px solid var(--tar); opacity: .72; }
+.rival b { font: 400 18px/1.1 "Alfa Slab One", serif; }
+.rival span { font-weight: 700; }
+.rival small { font-size: 15px; line-height: 1.25; }
+.rival.on { opacity: 1; box-shadow: 0 0 0 3px var(--brass), 0 0 22px rgb(255 200 100 / .5); }
+
+.choice { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+.choice > span { width: 158px; font-weight: 700; }
+.chip { padding: 7px 16px 8px; border-radius: 6px; background: rgb(0 0 0 / .34); border: 2px solid transparent; font-weight: 700; }
+.chip.on { background: #ffe08c; color: #1a1410; border-color: #fff4cf; }
+
+.ladder { list-style: none; padding: 0; display: grid; gap: 7px; }
+.ladder li { display: grid; grid-template-columns: 200px 1fr 110px; gap: 14px; align-items: center; padding: 11px 16px; border-radius: 7px; border: 3px solid var(--tar); background: linear-gradient(90deg, var(--team) 210px, rgb(0 0 0 / .34) 210px); }
+.ladder b { font: 400 19px/1 "Alfa Slab One", serif; color: var(--ink); }
+.ladder em { font: 400 22px/1 "Alfa Slab One", serif; text-align: right; color: var(--brass); }
+.ladder .later { opacity: .5; }
+.ladder .next { box-shadow: 0 0 0 3px var(--brass); }
+
+.pieces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.piece { display: grid; gap: 5px; align-content: start; text-align: left; padding: 9px 9px 11px; border-radius: 7px; background: rgb(0 0 0 / .36); border: 3px solid var(--tar); }
+.piece svg { width: 100%; border-radius: 4px; }
+.piece b { font: 400 16px/1.15 "Alfa Slab One", serif; }
+.piece small { font-size: 15px; line-height: 1.25; color: #f1d9a8; }
+.piece:hover, .piece:focus-visible { border-color: var(--brass); }
+.piece.done { background: rgb(40 110 80 / .6); }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; }
+.steps h3 { font: 400 18px/1.2 "Alfa Slab One", serif; margin-bottom: 5px; }
+.steps p { font-size: 16.5px; line-height: 1.35; margin-bottom: 7px; }
+kbd { font: 700 14px/1 "Zilla Slab", serif; padding: 3px 7px; border-radius: 4px; background: linear-gradient(#fffaf0, #e8d9b4); color: #1d1712; box-shadow: 0 2px 0 rgb(0 0 0 / .5); }
+
+.final { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0; font-weight: 700; font-size: 19px; }
+.final b { font: 400 58px/1 "Alfa Slab One", serif; color: var(--brass); }
+.final i { font-size: 30px; }
