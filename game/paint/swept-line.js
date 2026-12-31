@@ -1,6 +1,7 @@
 // Shows what the brooms are worth: the line the stone would have kept, and how far they have bent it.
 
 import { paintLabel } from './label.js';
+import { paintShotLine } from './shot-line.js';
 
 const INK = 'rgb(14 34 70 / 0.82)';
 
@@ -55,4 +56,10 @@ export function paintBend(g, camera, line) {
     g.stroke();
   }
   if (Math.abs(line.bent) > 0.2) paintLabel(g, x - s * 0.5, (from + to) / 2, `bent ${Math.abs(line.bent).toFixed(2)} m`, { size: s * 0.15, ink: '#2a1a04', back: '#ffd27a' });
+}
+
+/** While aiming at a guard: the way round it that the brooms could find, and where that would finish. */
+export function paintSweptRead(g, camera, { path, rest }) {
+  paintShotLine(g, camera, path, '#4fd0f5');
+  paintLabel(g, camera.screenX(rest.x), camera.screenY(rest.y) + camera.scale * 0.33, 'if we sweep it', { size: camera.scale * 0.14, ink: '#06222e', back: '#7fe0fb' });
 }

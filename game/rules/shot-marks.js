@@ -23,7 +23,7 @@ export function sheetApart(called, came, before) {
 
 export function markShot(apart, hogged) {
   if (hogged) return 0;
-  return apart < 0.22 ? 4 : apart < 0.45 ? 3 : apart < 0.8 ? 2 : apart < 1.25 ? 1 : 0;
+  return apart < 0.12 ? 4 : apart < 0.3 ? 3 : apart < 0.6 ? 2 : apart < 1.1 ? 1 : 0;
 }
 
 /** The night's marks, kept curler by curler for both sides. */

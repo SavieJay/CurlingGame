@@ -8,7 +8,6 @@ const FRESH = {
   read: 'full',
   ladder: { rung: 0, results: [] },
   solved: {},
-  taught: false,
 };
 
 export function loadNotebook() {

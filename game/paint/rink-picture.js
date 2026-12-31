@@ -7,7 +7,7 @@ import { IceEffects } from './ice-effects.js';
 import { paintLetGoGate } from './release-gate.js';
 import { paintIceLettering } from './ice-lettering.js';
 import { paintBroomReach, paintContact, paintGhost, paintRestingRule, paintShotLine } from './shot-line.js';
-import { paintBend, paintLeftAlone } from './swept-line.js';
+import { paintBend, paintLeftAlone, paintSweptRead } from './swept-line.js';
 import { paintScatter } from './struck-stones.js';
 import { paintCounts, paintMeasure } from './house-measure.js';
 import { paintSpeech } from './speech-bubble.js';
@@ -75,7 +75,7 @@ export class RinkPicture {
     if (phase === 'aim' && preview && yourThrow) {
       const reach = REACH[read];
       if (reach === 1 && preview.reach?.top) paintBroomReach(g, camera, preview.reach);
-      if (reach === 1 && preview.past) paintShotLine(g, camera, preview.past.path, '#4fd0f5');
+      if (reach === 1 && preview.past) paintSweptRead(g, camera, preview.past);
       if (reach > 0) paintShotLine(g, camera, preview.path, rink.team.css, { reach, contact: reach === 1 ? preview.hit : null });
       paintRestingRule(g, camera, shot.weight);
     }
