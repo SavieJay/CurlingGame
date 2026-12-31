@@ -1,0 +1,49 @@
+/* The bench along the near bank: handle, weight gauge, the brazier's tools, and the brooms while a stone runs. */
+
+#bench { position: fixed; bottom: 1.95rem; left: calc((100vw - 16.4rem) / 2); translate: -50% 0; display: flex; gap: .5rem; align-items: stretch; }
+#handle, #weights, #brooms, #embers { background: var(--wood); border: 3px solid var(--tar); border-radius: 7px; box-shadow: var(--hung); }
+#handle { display: none; align-items: center; gap: .5rem; padding: .2rem .8rem .2rem .45rem; text-align: left; }
+#handle svg { width: 3.4rem; height: 3.4rem; transition: transform .25s; }
+#handle[data-turn="out"] svg { transform: scaleY(-1); }
+#handle b { display: block; font: 400 1.12rem/1.1 var(--slab); white-space: nowrap; }
+#handle small { display: block; white-space: nowrap; font-size: 1rem; color: #f1d9a8; }
+
+#weights { display: none; padding: .35rem .8rem .5rem; width: 33.2rem; }
+#weights p { display: flex; gap: .6rem; align-items: baseline; color: #f1d9a8; line-height: 1; margin-bottom: .55rem; font-size: 1.05rem; }
+#weights p b { font: 400 1.2rem/1 var(--slab); color: var(--brass); }
+#gauge { position: relative; height: 2.15rem; cursor: ew-resize; touch-action: none; }
+#zones { display: flex; height: 100%; border: 2px solid var(--tar); border-radius: 5px; overflow: hidden; }
+#zones span { flex: 1 1 0; min-width: 0; display: grid; place-items: end center; padding-bottom: .2rem; font: 700 .92rem/1 var(--text); color: #14243a; background: #bcd9e8; border-right: 1.5px solid rgb(20 30 50 / .45); white-space: nowrap; overflow: hidden; }
+#zones span:nth-child(even) { background: #a6cbe0; }
+#zones span[data-kind="hit"] { background: #eeb58a; color: #3c1608; font-size: .8rem; }
+#zones span[data-kind="hit"]:nth-child(even) { background: #e39e6d; }
+#zones span.lit { background: #ffe08c; color: #1a1410; }
+#needle { position: absolute; top: -.5rem; height: 1.45rem; width: 5px; margin-left: -2.5px; background: #fff; border: 1.5px solid #1a1410; border-radius: 3px; pointer-events: none; }
+#needle::before { content: ""; position: absolute; top: -.3rem; left: 50%; translate: -50% 0; border: .5rem solid transparent; border-top: .7rem solid #fff; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+
+#embers { display: none; gap: .3rem; padding: .3rem; }
+.tool { display: grid; justify-items: center; align-content: space-between; width: 5.2rem; padding: .16rem .1rem .22rem; border-radius: 5px; background: rgb(0 0 0 / .3); }
+.tool svg { width: 2.05rem; height: 1.9rem; }
+.tool b { font: 700 .88rem/1 var(--text); white-space: nowrap; }
+.tool small { display: flex; gap: .3rem; align-items: center; margin-top: .16rem; }
+.tool small kbd { font-size: .78rem; padding: .04rem .3rem .08rem; }
+.tool small .ember { width: .66rem; height: .66rem; }
+.tool:hover:enabled { background: rgb(255 170 70 / .3); }
+.tool:disabled { opacity: .45; cursor: default; }
+.tool.burning { background: #d9581c; box-shadow: 0 0 1rem #ff8a2a; }
+
+#brooms { display: none; gap: 1rem; padding: .5rem .9rem; align-items: center; }
+#brooms.hot { background: linear-gradient(rgb(255 150 50 / .4), rgb(200 70 10 / .35)), var(--wood); }
+#edges { display: flex; gap: .35rem; }
+#edges i { font: 700 1.12rem/1 var(--text); font-style: normal; padding: .75rem .95rem; border-radius: 5px; background: rgb(0 0 0 / .32); color: #d9c69c; border: 2px solid transparent; }
+#edges i.lit { background: #4fc3e4; color: #06222e; }
+#edges i.wanted { border-color: var(--brass); box-shadow: 0 0 .8rem rgb(255 200 100 / .6); }
+#winds { display: grid; gap: .3rem; }
+.wind { display: grid; grid-template-columns: 3rem 10rem; align-items: center; gap: .4rem; font: 700 1.05rem/1 var(--text); }
+.wind b { height: .95rem; border-radius: .5rem; background: rgb(0 0 0 / .4); border: 2px solid var(--tar); overflow: hidden; }
+.wind i { display: block; height: 100%; background: linear-gradient(#a8ecff, #4fc3e4); transform-origin: 0 50%; }
+.wind i.hot { background: linear-gradient(#ffe0a0, #ff8a2a); }
+.wind i.spent { background: linear-gradient(#ffb18a, #e2622b); }
+
+#bench[data-mode="aim"] :is(#handle, #embers), #bench[data-mode="sweep"] #brooms { display: flex; }
+#bench[data-mode="aim"] #weights { display: block; }

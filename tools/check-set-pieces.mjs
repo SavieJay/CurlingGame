@@ -1,9 +1,10 @@
 // Every set piece must be solvable, and not by accident: tries a fan of brooms, weights and both handles on each.
-import { SET_PIECES } from '../game/src/set-pieces.js';
-import { playOut } from '../game/src/shot-solver.js';
-import { makeStone } from '../game/src/stone-physics.js';
-import { scoreEnd, isHogged } from '../game/src/curling-rules.js';
-import { weightName } from '../game/src/delivery.js';
+import { SET_PIECES } from '../game/set-pieces/all-set-pieces.js';
+import { playOut } from '../game/strategy/shot-solver.js';
+import { makeStone } from '../game/physics/sliding-stones.js';
+import { scoreEnd } from '../game/rules/scoring.js';
+import { isHogged } from '../game/rules/sheet-lines.js';
+import { weightName } from '../game/physics/delivery-weights.js';
 
 const ice = { drag: 1, curl: 1, memory: null };
 const only = process.argv[2] === undefined ? null : Number(process.argv[2]);

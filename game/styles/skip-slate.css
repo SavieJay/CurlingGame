@@ -1,0 +1,41 @@
+/* The skip's slate: chalk on a school slate in a wooden frame, hung at the end of the sheet. */
+
+#slate {
+  position: fixed; top: 3.2rem; right: .6rem; bottom: .6rem; width: 15.6rem; padding: .55rem .85rem .6rem; border-radius: 9px;
+  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; color: #eef4ef;
+  background: radial-gradient(120% 60% at 30% 12%, rgb(255 255 255 / .09), transparent 60%), repeating-linear-gradient(8deg, rgb(255 255 255 / .014) 0 2px, transparent 2px 7px), #222c31;
+  border: .42rem solid #54381f; box-shadow: 0 0 0 2px var(--tar), 0 0 0 2px rgb(0 0 0 / .5) inset, 0 .6rem 1.4rem rgb(3 8 18 / .6);
+}
+#slate section { border-top: 1.5px dashed rgb(238 244 239 / .26); padding-top: .4rem; }
+#slate section:first-child { border-top: 0; padding-top: 0; }
+#slate h3 { font: 700 1rem/1.15 var(--text); color: #a9c6cf; }
+#slate p, #slate span { font-size: 1.1rem; line-height: 1.22; }
+#slate .plan strong { display: block; font: 400 1.72rem/1.08 var(--slab); color: var(--brass); }
+#slate .standing { display: inline-block; margin-top: .22rem; padding: .04rem .5rem .12rem; border-radius: 4px; font-weight: 700; }
+#slate .standing[data-kept="yes"] { background: #2f8f5b; color: #f2fff6; }
+#slate .standing[data-kept="no"] { background: rgb(238 244 239 / .15); }
+#slate .standing:empty { display: none; }
+#slate .who { display: block; font: 400 1.1rem/1.2 var(--slab); white-space: nowrap; }
+#slate .who::before { content: ""; display: inline-block; width: .95rem; height: .95rem; margin-right: .42rem; border-radius: 50%; background: var(--team); border: 2px solid #f4f6f2; vertical-align: -.1rem; }
+#slate .pair { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: .5rem; white-space: nowrap; }
+#slate .pair b { margin-left: auto; font: 400 1.12rem/1.25 var(--slab); }
+#slate .pair[data-mood="good"] b { color: #7fe3a4; }
+#slate .pair[data-mood="bad"] b { color: #ff9d86; }
+#slate .pair.off { visibility: hidden; }
+#slate .curler { display: grid; grid-template-columns: 3.65rem 3.75rem 1fr 2.8rem; align-items: center; gap: .25rem; padding: .05rem .25rem; margin: 0 -.25rem; border-radius: 4px; }
+#slate .curler b { font: 400 1.08rem/1.3 var(--slab); }
+#slate .curler em { font: 700 1.05rem/1 var(--text); text-align: right; }
+#slate .curler .job { font-size: 1rem; color: #c3d3d2; }
+#slate .breath { height: .62rem; border-radius: .4rem; background: rgb(0 0 0 / .45); overflow: hidden; }
+#slate .breath i { display: block; height: 100%; background: #6fd3ee; transform-origin: 0 50%; }
+#slate .breath i.spent { background: #ff8a55; }
+#slate .throws { background: rgb(255 210 122 / .25); }
+#slate .throws .job { color: var(--brass); font-weight: 700; }
+#slate .sweeps { background: rgb(111 211 238 / .22); }
+#slate .sweeps .job { color: #a8ecff; font-weight: 700; }
+#slate .them h3 { font: 400 1.14rem/1.2 var(--slab); color: color-mix(in srgb, var(--theirs) 62%, #fff); }
+#slate .them .embers { margin-top: .2rem; }
+#slate .odds .bar { height: .85rem; margin: .18rem 0 .1rem; border-radius: .4rem; overflow: hidden; background: var(--theirs); border: 1.5px solid #eef4ef; }
+#slate .odds .bar i { display: block; height: 100%; background: var(--ours); transform-origin: 0 50%; border-right: 2px solid #fff; }
+#slate .odds p { font-weight: 700; }
+#slate.piece :is(.them, .odds) { visibility: hidden; }

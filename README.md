@@ -4,11 +4,31 @@
 [![rank](https://make.fun/badge/best-curling-game-20261228-2125/SavieJay/CurlingGame/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 [![reward](https://make.fun/badge/best-curling-game-20261228-2125/SavieJay/CurlingGame/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 
-**Keen Ice** is night curling on a frozen loch, seen from straight above. Frost settles on the sheet, brooms polish it keen, and the ice remembers every stone and every stroke. It has full ends with the hammer, free guards, steals and extra ends, sweeping that carries a stone on or bends its line, five rival rinks with their own habits, eight set pieces to solve, and a two-player bench.
+**Keen Ice** is night curling on a frozen loch, seen from straight above. Settle a plan for the end, read the ice, and bend the line with your brooms.
 
-![A yellow stone is swept into the house in the sixth end](screenshots/1-sweeping-into-the-house.jpg)
+![A yellow stone is swept round a red guard, three quarters of a metre off the line it would have kept](screenshots/1-sweeping-past-the-guard.jpg)
 
-**How to play.** Move the broom to aim, turn the wheel to set the weight, right-click to flip the handle. Hold to slide and let go between the lamps. Then hold and scrub to sweep: ahead of the stone to carry it, above or below it to bend it.
+- **Every end starts with a plan.** With the hammer you can take two, go for a big end, or blank it and keep the hammer. Without it you steal, raid, or force them to one. Plans you keep earn embers, and embers buy hot brooms, a steady hand, or the vice's own read of the shot.
+- **Sweeping you can see.** The dotted line is where the stone would have gone. Scrub ahead of it to carry it on, or brush its top or low edge to bend it round a guard. Each sweeper has their own arms and wind.
+- **Ice that remembers.** Frost settles, stones and brooms wear it away, and the next stone runs further and straighter on the worn track.
+- **Rivals with habits.** Five rinks, five ring colours: Kettle Row draws and hopes, the Peatcutters hit anything that sits still, the Heronry builds guards, Smithy Lane freezes, and Last Ferry reads worn ice better than you do.
+- **The Lantern Bonspiel** across the loch, friendlies of two to eight ends, eight set pieces to solve, and a bench for two.
+
+![The card of the night: every house as it was left, whose plans were kept, and how each curler threw](screenshots/4-the-card-of-the-night.jpg)
+
+**How to play.** Pick a plan with `1` `2` `3`. Move the broom to aim, turn the wheel for weight, right-click to flip the handle. Hold to slide, and let go between the lamps. Then hold and scrub to sweep.
+
+## Where things are
+
+| Folder | What it does |
+| --- | --- |
+| `game/rules` | The sheet, the hammer, free guards, scoring, club marks |
+| `game/physics` | Pebble friction, curl, collisions, the release, frost |
+| `game/sweeping` | The two sweepers, their strokes, the bent line, the skip's calls |
+| `game/strategy` | Plans for an end, embers, the rival skip, shot and match odds |
+| `game/play` | The phases of a throw, from the plan to the measure |
+| `game/rinks` | The six rinks, their curlers, ice and manners |
+| `game/paint`, `game/hud`, `game/screens`, `game/sound` | What you see and hear |
 
 Plain ES modules, WebGL2 and Web Audio, with no libraries and no network requests. The screenshots are taken from the running game by `tools/take-screenshots.mjs`.
 
