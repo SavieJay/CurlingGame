@@ -3,6 +3,7 @@
 
 import { Match } from '../rules/match.js';
 import { END_PLANS } from '../strategy/end-plans.js';
+import { lastStoneWorth } from '../strategy/last-stone-worth.js';
 import { SweepCrew } from '../sweeping/sweep-crew.js';
 import { FrostMemory } from '../physics/frost-memory.js';
 import { ShotBook } from '../rules/shot-marks.js';
@@ -60,6 +61,9 @@ export class RinkDirector {
     this.speech = null;
     this.stone = null;
     this.scatter = null;
+    this.worth = null;
+    this.track = [];
+    this.camera.stepBack();
     if (piece) this.layOut(piece);
     this.picture.dress(teams[1].rings, seed);
     this.hud.newMatch(this);
@@ -170,6 +174,12 @@ export class RinkDirector {
 
   openHand() {
     if (this.phase === 'slide' && this.yourThrow) slidePhase.openHand(this);
+  }
+
+  /** Before the last stone of an end, the skip chalks up what it is worth; a rival's last stone is theirs to count. */
+  chalkWorth() {
+    const { match, yourThrow, read, throwing } = this;
+    this.worth = yourThrow && match.isLastStone && read !== 'broom' ? lastStoneWorth(match, throwing, { plan: this.plans[throwing], need: this.piece?.need }) : null;
   }
 
   /** The other skip has something to say about it. */

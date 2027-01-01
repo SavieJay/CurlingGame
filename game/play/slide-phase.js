@@ -22,6 +22,7 @@ export const slidePhase = {
     rink.slide = 0;
     rink.stone = rink.match.nextStone();
     rink.stone.angle = rink.shot.handle > 0 ? -1.9 : 1.9;
+    rink.track = [];
     rink.gate = rink.yourThrow ? cleanGate(rink.steadiness) : null;
     place(rink);
     rink.camera.followStone(rink.stone);
@@ -66,6 +67,7 @@ function rivalSlip(rink) {
 
 function letGo(rink, slip) {
   const { stone, shot, ice } = rink;
+  rink.track = [{ x: SHEET.hack, y: 0, swept: false }, { x: stone.x, y: stone.y, swept: false }];
   const angle = stone.angle;
   releaseStone(stone, shot, ice, slip);
   stone.angle = angle;

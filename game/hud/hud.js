@@ -9,12 +9,13 @@ import { WeightGauge } from './weight-gauge.js';
 import { EmberShelf } from './ember-shelf.js';
 import { BroomBench } from './broom-bench.js';
 import { HouseMap } from './house-map.js';
+import { SheetStrip } from './sheet-strip.js';
 
 const HINTS = {
   plan: 'Pick a card, or press 1, 2 or 3',
   aim: 'Point the broom · wheel or A D for weight · right-click or X flips the handle · hold to slide',
   slide: 'Let go between the lamps',
-  sweep: 'Hold and scrub to sweep · above or below the stone brushes that edge · or hold Space with W S',
+  sweep: 'Hold and scrub to sweep · above or below the stone brushes that edge · or Space with W S',
   rival: 'Hold F to hurry them along',
   wait: 'Click to carry on',
 };
@@ -31,6 +32,7 @@ export class Hud {
     this.shelf = new EmberShelf();
     this.brooms = new BroomBench();
     this.map = new HouseMap();
+    this.strip = new SheetStrip();
   }
 
   weightWords(weight) {
@@ -81,16 +83,16 @@ export class Hud {
   }
 
   showSlide({ yourThrow }) {
-    this.mode(yourThrow ? 'slide' : 'watch', yourThrow ? 'slide' : 'rival');
+    this.mode(yourThrow ? 'slide' : 'follow', yourThrow ? 'slide' : 'rival');
   }
 
   showTravel({ shot, yourThrow, team }) {
-    this.mode(yourThrow ? 'sweep' : 'watch', yourThrow ? 'sweep' : 'rival');
+    this.mode(yourThrow ? 'sweep' : 'follow', yourThrow ? 'sweep' : 'rival');
     if (yourThrow) this.say(`${weightName(shot.weight)} weight. Watch the line…`, team.css);
   }
 
   showStrike({ yourThrow }) {
-    this.mode('watch', yourThrow ? 'wait' : 'rival');
+    this.mode('follow', yourThrow ? 'wait' : 'rival');
     this.say('Granite on granite!');
   }
 
@@ -116,6 +118,8 @@ export class Hud {
     if (rink.demo) return;
     this.slate.follow(rink);
     if (rink.phase === 'travel') this.brooms.show(rink.crew, rink.yourThrow ? rink.advice : null);
+    if (rink.phase === 'travel' || rink.phase === 'slide') this.strip.show(rink);
+    document.body.classList.toggle('close-look', rink.camera.isClose);
     this.map.follow(rink);
   }
 }

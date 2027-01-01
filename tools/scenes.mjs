@@ -3,9 +3,9 @@
 export const SCENES = {
   '1-sweeping-past-the-guard': {
     args: {
-      scores: [[0, 2, 0, 1, 0], [1, 0, 1, 0, 2]],
-      hammers: [0, 0, 1, 0, 1],
-      stones: [[1, -2.5, -0.5], [0, -3.1, 1.25], [1, 0.42, 0.35], [0, 0.75, -0.5], [1, 0.95, -1.1], [0, 0.6, 1.15], [1, -0.95, 1.05]],
+      scores: [[0, 2, 0, 0, 1, 0, 1], [1, 0, 1, 0, 0, 3, 0]],
+      hammers: [0, 0, 1, 0, 0, 1, 0],
+      stones: [[1, -2.5, -0.5], [0, -3.1, 1.25], [0, 0.5, -0.3], [1, 1.02, 0.42], [1, 0.95, -1.1], [0, 0.75, 1.2], [1, -0.95, 1.3]],
       shot: { broom: { x: 0, y: -1.9 }, weight: 40, handle: 1 },
       stopAt: -2.1,
     },
@@ -14,7 +14,7 @@ export const SCENES = {
       const { RIVALS } = await import('./rinks/all-rinks.js');
       play({ kind: 'friendly', rival: RIVALS[0], ends: 8, stones: 8, hammer: 'ours', seed: 5 });
       const { match } = d;
-      Object.assign(match, { end: 6, hammer: 0, scores, hammerLog: hammers, thrown: 13 });
+      Object.assign(match, { end: 8, hammer: 0, scores, hammerLog: [...hammers, 0], thrown: 15 });
       for (const [team, x, y] of stones) Object.assign(match.nextStone(), { team, x, y, angle: x * 7 + y * 3, inPlay: true });
       const step = (n = 1) => { for (let i = 0; i < n; i++) d.update(1 / 60, controls); };
       [[0, 0, 3], [0, 1, 4], [0, 2, 3], [0, 3, 4], [0, 0, 4], [0, 1, 2], [0, 2, 4], [0, 3, 3]].forEach(([team, curler, marks]) => d.book.record(team, curler, marks, { text: '', weight: 0 }, 1));

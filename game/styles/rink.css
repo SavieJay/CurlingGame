@@ -58,3 +58,8 @@ kbd { white-space: nowrap; font: 700 .88rem/1 var(--text); padding: .16rem .42re
 #corner svg { width: 1.3rem; height: 1.3rem; }
 #corner button.off { opacity: .45; }
 .demo :is(#scoreboard, #slate, #call, #bench, #hint, #house-map, #pause, #plan-cards) { display: none; }
+
+/* A close look, or cards on the table: the boards at the side slide off until it is over. */
+#slate, #bench, #hint, #house-map { transition: transform .4s ease, opacity .25s; }
+:is(.close-look, [data-phase="plan"]) #slate { transform: translateX(120%); }
+.close-look :is(#bench, #hint, #house-map) { transform: translateY(300%); }

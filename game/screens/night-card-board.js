@@ -11,7 +11,7 @@ export function nightCardBoard({ teams, match, winner, book, fours, planLog, kin
   const line = wonNight ? 'Five rinks, one night. The brass lantern is yours.' : winner === 0 || !isHome ? 'Hands are shaken. The kettle is passed.' : `“${won.line}”`;
   const next = kind === 'ladder' ? '<button class="big" data-do="ladder">To the map</button>' : '<button class="big" data-do="restart">Play again</button>';
   return `<section class="board card-of-night" style="--team:${won.css};--ink:${won.ink}">
-    <header><h2>${won.name} win</h2><p class="final">${teams.map((t, i) => `<span style="--team:${t.css}">${t.name}</span><b>${match.total(i)}</b>`).join('<i>–</i>')}</p></header>
+    <header>${[0, 1].map((i) => `<p class="club-total ${i === winner ? 'won' : ''}" style="--team:${teams[i].css};--ink:${teams[i].ink}"><b>${match.total(i)}</b><span>${teams[i].name}${i === winner ? ' win' : ''}</span></p>`).join('')}</header>
     <div class="reckoned"><div class="ends" style="--across:${Math.ceil(match.houses.length / 2)}">${match.houses.map((stones, i) => endCard({ stones, i, match, teams, colours, plan: planLog[i]?.[0] })).join('')}</div>
     <div class="reckoning">
       <div><h3>How we threw</h3>${fours[0].map((c, i) => bar(c.name, c.role, book.percent(0, i))).join('')}</div>
@@ -27,7 +27,7 @@ function endCard({ stones, i, match, teams, colours, plan }) {
   const steal = side !== null && match.hammerLog[i] !== side;
   return `<figure style="--team:${side === null ? '#8a93a0' : colours[side]}">
     ${houseSketch(stones, { colours, rings: teams[1].rings, up: 4.25 })}
-    <figcaption><i>${i + 1}</i><b>${side === null ? 'Blank' : `${teams[side].name.split(' ').at(-1)} ${steal ? 'steal' : ''} ${points}`}</b>
+    <figcaption><strong>${points}</strong><b>${i + 1}. ${side === null ? 'Blank' : `${teams[side].name.split(' ').at(-1)}${steal ? ' steal' : ''}`}</b>
     <small class="${plan?.kept ? 'kept' : ''}">${plan ? `${END_PLANS[plan.plan].name}: ${plan.kept ? 'kept' : 'missed'}` : ''}</small></figcaption>
     ${match.hammerLog[i] === 0 ? hammerPicture('small-hammer').outerHTML : ''}</figure>`;
 }

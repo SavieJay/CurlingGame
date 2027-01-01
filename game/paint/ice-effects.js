@@ -109,11 +109,12 @@ function paintChip(g, camera, c) {
 function paintShout(g, camera, s) {
   const t = s.age / s.life;
   const pop = t < 0.12 ? 0.6 + (t / 0.12) * 0.5 : 1.1 - Math.min(0.1, (t - 0.12) * 0.8);
-  const size = camera.scale * 0.36 * pop * s.loud;
+  const loud = s.loud > 1; // the loudest calls go across the foot of the window, wherever the camera is
+  const size = loud ? Math.min(camera.height * 0.17, (camera.width * 1.05) / s.words.length) * pop : camera.scale * 0.36 * pop;
   g.globalAlpha = t > 0.75 ? (1 - t) * 4 : 1;
   g.font = `${size}px "Alfa Slab One", serif`;
-  const x = camera.screenX(s.x);
-  const y = camera.screenY(s.y) - t * camera.scale * 0.18;
+  const x = loud ? camera.width / 2 : camera.screenX(s.x);
+  const y = loud ? camera.height * 0.87 : camera.screenY(s.y) - t * camera.scale * 0.18;
   g.lineWidth = size * 0.26;
   g.strokeStyle = '#1a1410';
   g.strokeText(s.words, x, y);

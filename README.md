@@ -6,10 +6,11 @@
 
 **Keen Ice** is night curling on a frozen loch, seen from straight above. Settle a plan for the end, read the ice, and bend the line with your brooms.
 
-![A yellow stone is swept round a red guard, three quarters of a metre off the line it would have kept](screenshots/1-sweeping-past-the-guard.jpg)
+![The last stone of the match is swept round a red guard, three quarters of a metre off the line it would have kept, to draw for two and the win](screenshots/1-sweeping-past-the-guard.jpg)
 
 - **Every end starts with a plan.** With the hammer you can take two, go for a big end, or blank it and keep the hammer. Without it you steal, raid, or force them to one. Plans you keep earn embers, and embers buy hot brooms, a steady hand, or the vice's own read of the shot.
-- **Sweeping you can see.** The dotted line is where the stone would have gone. Scrub ahead of it to carry it on, or brush its top or low edge to bend it round a guard. Each sweeper has their own arms and wind.
+- **The last stone, chalked up.** Before the final stone of an end the skip draws the ring you have to beat on the house, with what each side of it is worth: in here we win 6–5, out there it is an extra end.
+- **Sweeping you can see.** The dotted line is where the stone would have gone, and the strip below shows the whole run from the hack with every swept metre in blue. Scrub ahead of it to carry it on, or brush its top or low edge to bend it round a guard. Each sweeper has their own arms and wind.
 - **Ice that remembers.** Frost settles, stones and brooms wear it away, and the next stone runs further and straighter on the worn track.
 - **Rivals with habits.** Five rinks, five ring colours: Kettle Row draws and hopes, the Peatcutters hit anything that sits still, the Heronry builds guards, Smithy Lane freezes, and Last Ferry reads worn ice better than you do.
 - **The Lantern Bonspiel** across the loch, friendlies of two to eight ends, eight set pieces to solve, and a bench for two.

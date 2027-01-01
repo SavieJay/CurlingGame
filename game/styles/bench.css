@@ -32,18 +32,16 @@
 .tool:disabled { opacity: .45; cursor: default; }
 .tool.burning { background: #d9581c; box-shadow: 0 0 1rem #ff8a2a; }
 
-#brooms { display: none; gap: 1rem; padding: .5rem .9rem; align-items: center; }
+#brooms { display: none; padding: .5rem .7rem; align-items: center; }
 #brooms.hot { background: linear-gradient(rgb(255 150 50 / .4), rgb(200 70 10 / .35)), var(--wood); }
 #edges { display: flex; gap: .35rem; }
-#edges i { font: 700 1.12rem/1 var(--text); font-style: normal; padding: .75rem .95rem; border-radius: 5px; background: rgb(0 0 0 / .32); color: #d9c69c; border: 2px solid transparent; }
+#edges i { font: 700 1.12rem/1 var(--text); font-style: normal; padding: 1rem .8rem; border-radius: 5px; background: rgb(0 0 0 / .32); color: #d9c69c; border: 2px solid transparent; }
 #edges i.lit { background: #4fc3e4; color: #06222e; }
 #edges i.wanted { border-color: var(--brass); box-shadow: 0 0 .8rem rgb(255 200 100 / .6); }
-#winds { display: grid; gap: .3rem; }
-.wind { display: grid; grid-template-columns: 3rem 10rem; align-items: center; gap: .4rem; font: 700 1.05rem/1 var(--text); }
-.wind b { height: .95rem; border-radius: .5rem; background: rgb(0 0 0 / .4); border: 2px solid var(--tar); overflow: hidden; }
-.wind i { display: block; height: 100%; background: linear-gradient(#a8ecff, #4fc3e4); transform-origin: 0 50%; }
-.wind i.hot { background: linear-gradient(#ffe0a0, #ff8a2a); }
-.wind i.spent { background: linear-gradient(#ffb18a, #e2622b); }
+
+#strip { display: none; padding: .3rem .5rem .45rem; background: var(--wood); border: 3px solid var(--tar); border-radius: 7px; box-shadow: var(--hung); }
+#strip p { font: 700 1.05rem/1.25 var(--text); color: #ffe9bd; }
+#strip canvas { width: 37.5rem; height: 4.125rem; border-radius: 4px; border: 2px solid var(--tar); }
 
 #bench[data-mode="aim"] :is(#handle, #embers), #bench[data-mode="sweep"] #brooms { display: flex; }
-#bench[data-mode="aim"] #weights { display: block; }
+#bench[data-mode="aim"] #weights, #bench:is([data-mode="sweep"], [data-mode="slide"], [data-mode="follow"]) #strip { display: block; }

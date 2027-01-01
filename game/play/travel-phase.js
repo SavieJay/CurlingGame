@@ -62,6 +62,7 @@ function slideOn(rink, dt, canBrush) {
     moving = stepStones(rink.stones, rink.ice, stone, crew.broom, (a, b, force) => clash(rink, a, b, force), (s) => offTheSheet(rink, s));
     rink.ticks += 1;
     if (!stone.inPlay || !stone.moving) continue;
+    if (rink.ticks % 12 === 0 && !rink.struck) rink.track.push({ x: stone.x, y: stone.y, swept: canBrush && crew.effort > 0.15 });
     if (canBrush) rink.strokes.lay(stone, crew, frost);
     if (rink.ticks % 2 === 0) frost.recordStoneTrack(stone.x, stone.y, Math.hypot(stone.vx, stone.vy) * TICK * 2);
   }
@@ -88,6 +89,13 @@ function readTheLine(rink, dt, canBrush) {
   const { shout, plain } = wordsFor(rink.advice);
   if (yourThrow) rink.hud.say(plain, rink.team.css);
   if (rink.clock > 0.5) rink.picture.effects.shout(shout, stone.x - 1.5, stone.y - 0.8, rink.advice.effort ? rink.team.css : '#ffffff');
+}
+
+/** Close on the house, between the shooter and where the struck stones were sitting. */
+function leanInOnTheHit({ camera, scatter, stones, stone }) {
+  const struck = scatter.filter((was, i) => stones[i] !== stone && Math.hypot(stones[i].x - was.x, stones[i].y - was.y) > 0.3);
+  const spots = [...struck, stone];
+  camera.leanIn(spots.reduce((sum, s) => sum + s.x, 0) / spots.length, spots.reduce((sum, s) => sum + s.y, 0) / spots.length);
 }
 
 /** The other skip says how it looks from the far end, and is usually right. */
@@ -120,7 +128,8 @@ function offTheSheet(rink, stone) {
   if (stone.team === throwing || !cleared) return;
   rink.hud.say(CLEARED[cleared] ?? `${cleared} away!`, team.css);
   if (cleared < 2) return;
-  picture.effects.shout(cleared > 2 ? 'TRIPLE!' : 'DOUBLE!', -3.55, -1.3, team.css, 2.2);
+  picture.effects.shout(cleared > 2 ? 'TRIPLE!' : 'DOUBLE!', 0, 0, team.css, 2.2);
+  if (!rink.demo) leanInOnTheHit(rink);
   rink.say('bad');
   picture.lochside.cheer(0.9);
   rink.sound.cheer(0.7);

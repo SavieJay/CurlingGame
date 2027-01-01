@@ -7,6 +7,7 @@ import { IceEffects } from './ice-effects.js';
 import { paintLetGoGate } from './release-gate.js';
 import { paintIceLettering } from './ice-lettering.js';
 import { paintBroomReach, paintContact, paintGhost, paintRestingRule, paintShotLine } from './shot-line.js';
+import { paintLastStoneRing, paintStakes } from './last-stone-ring.js';
 import { paintBend, paintLeftAlone, paintSweptRead } from './swept-line.js';
 import { paintScatter } from './struck-stones.js';
 import { paintCounts, paintMeasure } from './house-measure.js';
@@ -62,6 +63,7 @@ export class RinkPicture {
     this.curlers.paint(g, rink);
     this.lochside.paint(g, camera, time);
     if (phase === 'tally') paintCounts(g, camera, rink.tally);
+    if (rink.worth && !rink.struck) paintStakes(g, camera, rink);
     if (rink.bentLine && phase === 'travel' && !rink.struck) paintBend(g, camera, rink.bentLine);
     paintSnowfall(g, camera, time);
     this.effects.paintShouts(g, camera);
@@ -72,6 +74,7 @@ export class RinkPicture {
   paintLines(rink) {
     const { g } = this;
     const { camera, phase, preview, shot, yourThrow, read } = rink;
+    if (rink.worth && !rink.struck) paintLastStoneRing(g, camera, rink.worth);
     if (phase === 'aim' && preview && yourThrow) {
       const reach = REACH[read];
       if (reach === 1 && preview.reach?.top) paintBroomReach(g, camera, preview.reach);

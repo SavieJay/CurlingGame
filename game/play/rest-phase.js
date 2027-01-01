@@ -3,6 +3,8 @@
 import { distanceToTee, inTheHouse, ringUnder } from '../rules/sheet-lines.js';
 import { markShot, sheetApart } from '../rules/shot-marks.js';
 
+const ON_THE_BUTTON = 0.2;
+
 export const restPhase = {
   enter(rink) {
     const { match, stone, throwing: team, thrower, picture, sound } = rink;
@@ -13,6 +15,7 @@ export const restPhase = {
     rink.frost.settleTracks();
     rink.frost.frostOver(0.018);
     rink.forecast = null;
+    rink.worth = null;
     rink.everyoneBreathes(0.16);
     const gone = before.filter((was, i) => was.inPlay && !rink.stones[i].inPlay && was.team !== team).length;
     const words = describe(ruling, stone, gone);
@@ -28,11 +31,17 @@ export const restPhase = {
       picture.lochside.cheer(0.9);
       sound.cheer(0.7);
     } else if (gone || inTheHouse(stone)) sound.cheer(0.25);
+    if (stone.inPlay && distanceToTee(stone) < ON_THE_BUTTON && !rink.demo) {
+      rink.camera.leanIn(0, 0);
+      picture.effects.shout('ON THE BUTTON!', 0, 0, rink.teams[team].css, 2.2);
+    }
     rink.hud.showVerdict(rink);
   },
 
   update(rink) {
-    if (rink.clock <= (rink.demo ? 0.9 : 1.35) / rink.hurry) return;
+    const linger = rink.demo ? 0.9 : rink.camera.isClose ? 2.6 : 1.35;
+    if (rink.clock <= linger / rink.hurry) return;
+    rink.camera.stepBack();
     rink.enter(rink.match.endIsOver ? 'tally' : 'aim');
   },
 };

@@ -19,6 +19,8 @@ export const aimPhase = {
     rink.call = '';
     rink.bentLine = null;
     rink.scatter = null;
+    rink.chalkWorth();
+    rink.camera.stepBack();
     rink.forecast = null;
     rink.shot = { broom: { x: 0, y: -handle * 0.6 }, weight: 53, handle };
     rink.brazier.coolDown();

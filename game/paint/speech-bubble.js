@@ -8,7 +8,8 @@ export function paintSpeech(g, camera, { words, age, life }, team) {
   const size = s * 0.165;
   g.save();
   g.globalAlpha = Math.min(1, (life - age) * 3);
-  g.translate(camera.screenX(WATCHING_FROM.x) - s * 0.3, camera.screenY(WATCHING_FROM.y) - s * 0.06);
+  const clearOfTheBoards = camera.top + s * 0.45;
+  g.translate(camera.screenX(WATCHING_FROM.x) - s * 0.3, Math.max(clearOfTheBoards, camera.screenY(WATCHING_FROM.y) - s * 0.06));
   g.scale(0.7 + 0.3 * pop, 0.7 + 0.3 * pop);
   g.font = `700 ${size}px "Zilla Slab", serif`;
   const wide = g.measureText(words).width + size * 1.3;
